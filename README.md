@@ -26,7 +26,7 @@ I’m a firm believer that you should build everything you need first. Through *
 
 In my opinion, AI is the most remarkable invention of our era, and I’m constantly looking for ways to use it to build what we’ve always dreamed of. I build with AI coding agents, held to a written build contract that every JMW repository follows. I also run **[Jamware Records](https://www.jamwarerecords.com)**, home of the artist Hadal Static, whose music scores my game trailers.
 
-- **Building now:** TA Reborn in the open, and more in private
+- **Building now:** TA Reborn and Quake 4 Reborn in the open, and more in private
 - **Ask me about:** C# and .NET, Rust and wgpu, local AI and MCP servers, home lab virtualisation
 - **Find me:** [jmwsoftware.com.au](https://jmwsoftware.com.au) and [@WoodruffJared](https://x.com/WoodruffJared) on X
 
@@ -52,6 +52,15 @@ In my opinion, AI is the most remarkable invention of our era, and I’m constan
   <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered/releases/latest"><img src="https://img.shields.io/github/v/release/Jared-woodruff/OMF-2097-Remastered?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" alt="Latest OMF 2097 Remastered release"></a>
   <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered/stargazers"><img src="https://img.shields.io/github/stars/Jared-woodruff/OMF-2097-Remastered?style=flat-square&label=stars&labelColor=0B153B&color=1A3FC4" alt="OMF 2097 Remastered stars"></a>
   <a href="https://omf-2097.com"><img src="https://img.shields.io/badge/site-omf--2097.com-1A3FC4?style=flat-square&labelColor=0B153B" alt="omf-2097.com"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn"><img src="assets/plate-quake-4-reborn.svg" width="100%" alt="Quake 4 Reborn: your settings, locked in. A launcher for Quake 4 on GOG and Steam that keeps your settings the way you set them and fixes the 2005 bugs that shrink textures and reset your resolution. C++ and Win32, one small exe for Windows XP to 11, with AI texture remastering on your own GPU, Max out, asset packs and mods."></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn/releases/latest"><img src="https://img.shields.io/github/v/release/Jared-woodruff/Quake-4-Reborn?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" alt="Latest Quake 4 Reborn release"></a>
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Jared-woodruff/Quake-4-Reborn?style=flat-square&label=license&labelColor=0B153B&color=1A3FC4" alt="Quake 4 Reborn license: GPL-3.0"></a>
 </p>
 
 <p align="center">

@@ -244,12 +244,16 @@ def sheet(doc: Doc, inset: int = 12, cols: int = 8, rows: int = 0, labels: bool 
                      f'fill="none" stroke="{INK}" stroke-opacity=".18" stroke-width="1.5"/>')
 
 
-def stars(doc: Doc, count: int, seed: int, region: tuple[float, float, float, float]) -> None:
+def stars(doc: Doc, count: int, seed: int, region: tuple[float, float, float, float],
+          avoid: tuple[tuple[float, float, float, float], ...] = ()) -> None:
+    """A scatter of faint stars, kept out of the `avoid` boxes so none sits on lettering."""
     rnd = random.Random(seed)
     x0, y0, x1, y1 = region
     out = []
-    for i in range(count):
+    while len(out) < count:
         x, y = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        if any(ax0 <= x <= ax1 and ay0 <= y <= ay1 for ax0, ay0, ax1, ay1 in avoid):
+            continue
         r = rnd.choice((0.7, 0.9, 1.1, 1.3, 1.7))
         op = rnd.uniform(0.18, 0.6)
         twinkle = ""
@@ -283,7 +287,8 @@ def status_light(doc: Doc, x: float, y: float) -> None:
 # ----------------------------------------------------------------------- hero
 
 def radar(doc: Doc, cx: float, cy: float, R: float, period: float,
-          contacts: list[tuple[str | None, float, float, str]]) -> None:
+          contacts: list[tuple[str | None, float, float, str]], label_size: float = 17,
+          bearing_size: float = 14) -> None:
     """A sweeping radar. Contacts with a label are public projects; unlabelled ones are private."""
     b = doc.body
     glass = doc.uid("r")
@@ -319,12 +324,14 @@ def radar(doc: Doc, cx: float, cy: float, R: float, period: float,
     b.append(f'<path d="{"".join(ticks)}" stroke="{INK}" stroke-opacity=".5" stroke-width="1.2"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{INK}" stroke-opacity=".55" stroke-width="1.5"/>')
     for deg, label in ((0, "000"), (90, "090"), (180, "180"), (270, "270")):
-        lx, ly = polar(cx, cy, R + 24, deg - 90)
-        doc.text(label, lx, ly + 5, 14, "mono", INK2, "middle", opacity=0.8)
+        lx, ly = polar(cx, cy, R + bearing_size * 1.5, deg - 90)
+        doc.text(label, lx, ly + bearing_size * 0.36, bearing_size, "mono", INK2, "middle", opacity=0.8)
 
     doc.css.append(
         f".blip{{animation:glow {period}s linear infinite}}"
         "@keyframes glow{0%{opacity:1}35%,100%{opacity:.42}}"
+        f".tag{{animation:tag {period}s linear infinite}}"
+        "@keyframes tag{0%{opacity:1}35%,100%{opacity:.82}}"
         f".echo{{opacity:0;animation:echo {period}s ease-out infinite}}"
         "@keyframes echo{0%{transform:scale(1);opacity:.95}22%,100%{transform:scale(3.8);opacity:0}}")
     for label, bearing, rng, side in contacts:
@@ -337,42 +344,44 @@ def radar(doc: Doc, cx: float, cy: float, R: float, period: float,
                      f'stroke-width="1.2" style="transform-origin:{n(px)}px {n(py)}px;animation-delay:{delay}"/>')
             continue
         if side == "right":
-            label_svg, _ = doc.text_svg(label, px + 13, py + 6, 17, "mono", INK)
+            label_svg, _ = doc.text_svg(label, px + 11, py + label_size * 0.35, label_size, "mono", INK)
         else:
-            label_svg, _ = doc.text_svg(label, px - 13, py + 6, 17, "mono", INK, "end")
+            label_svg, _ = doc.text_svg(label, px - 11, py + label_size * 0.35, label_size, "mono", INK, "end")
         b.append(f'<g class="blip" style="animation-delay:{delay}">'
-                 f'<circle cx="{n(px)}" cy="{n(py)}" r="4.5" fill="{WHITE}"/>{label_svg}</g>'
+                 f'<circle cx="{n(px)}" cy="{n(py)}" r="4.5" fill="{WHITE}"/></g>'
+                 f'<g class="tag" style="animation-delay:{delay}">{label_svg}</g>'
                  f'<circle class="echo" cx="{n(px)}" cy="{n(py)}" r="5" fill="none" stroke="{SKY}" '
                  f'stroke-width="1.5" style="transform-origin:{n(px)}px {n(py)}px;animation-delay:{delay}"/>')
     b.append(f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="{WHITE}"/>')
 
 
 def hero(total: int, facts: dict) -> Doc:
-    W, H = 1600, 560
+    W, H = 1600, 380
     doc = Doc(W, H, "Jared Woodruff. AI engineer, developer, cloud architect and sci-fi nerd.",
               "JMW Software, Melbourne, Australia. Now building game engines, Windows apps and local AI.")
-    sheet(doc, inset=26, cols=8, rows=4, labels=True, pool=(0.22, 0.08, 1.1), scan=None)
-    stars(doc, 90, 7, (40, 40, W - 40, H - 40))
+    sheet(doc, inset=22, cols=8, rows=3, labels=True, pool=(0.22, 0.08, 1.1), scan=None)
+    stars(doc, 70, 7, (36, 36, W - 36, H - 36),
+          avoid=((70, 50, 960, 345), (1146, 26, 1526, 362)))
     X = 88
 
-    doc.text("JMW SOFTWARE  ·  MELBOURNE, AUSTRALIA", X + 2, 146, 21, "label", INK2, tracking=4)
-    doc.text("Jared Woodruff", X - 5, 268, 138, "display", WHITE, tracking=-1)
-    doc.text("AI engineer · developer · cloud architect · sci-fi nerd", X, 326, 34, "medium", INK)
+    doc.text("JMW SOFTWARE  ·  MELBOURNE, AUSTRALIA", X + 2, 82, 17, "label", INK2, tracking=3.4)
+    doc.text("Jared Woodruff", X - 4, 176, 110, "display", WHITE, tracking=-0.8)
+    doc.text("AI engineer · developer · cloud architect · sci-fi nerd", X, 220, 28, "medium", INK)
 
     # A prompt that types itself, holds, then clears.
-    size, ty = 24, 386
+    size, ty = 20, 258
     prompt, line = "$", "now building game engines, windows apps and local ai"
     mono = font("mono")
     adv = mono.advance(mono.glyph("a")) * size / mono.upem
     full = f"{prompt} {line}"
     steps, tw = len(full), mono.width(full, size)
     clip = doc.uid("t")
-    doc.defs.append(f'<clipPath id="{clip}"><rect class="type" x="{n(X - 2)}" y="{ty - 28}" '
-                    f'width="{n(tw + 4)}" height="40"/></clipPath>')
+    doc.defs.append(f'<clipPath id="{clip}"><rect class="type" x="{n(X - 2)}" y="{ty - 23}" '
+                    f'width="{n(tw + 4)}" height="32"/></clipPath>')
     p_svg, _ = doc.text_svg(prompt, X, ty, size, "mono", SKY)
     l_svg, _ = doc.text_svg(line, X + 2 * adv, ty, size, "mono", INK2)
     doc.body.append(f'<g clip-path="url(#{clip})">{p_svg}{l_svg}</g>')
-    doc.body.append(f'<rect class="cur" x="{n(X + tw + 5)}" y="{ty - 21}" width="12" height="26" fill="{SKY}"/>')
+    doc.body.append(f'<rect class="cur" x="{n(X + tw + 4)}" y="{ty - 17}" width="10" height="21" fill="{SKY}"/>')
     cycle = 12
     doc.css.append(
         f".type{{transform-box:view-box;transform-origin:{n(X - 2)}px {ty}px;animation:type {cycle}s infinite}}"
@@ -386,7 +395,7 @@ def hero(total: int, facts: dict) -> Doc:
         "@keyframes blink{50%{opacity:0}}")
 
     # Title block of real facts.
-    bx, by, bw, bh = X, 428, 900, 78
+    bx, by, bw, bh = X, 282, 840, 52
     cells = [("DRAWN BY", "J. Woodruff"), ("BASED IN", "Melbourne"),
              ("CODING SINCE", "2002"), ("FIRST LANGUAGE", "C#"),
              ("SHEET", f"1 of {total}")]
@@ -396,26 +405,28 @@ def hero(total: int, facts: dict) -> Doc:
     doc.body.append('<path d="' + "".join(f"M{n(bx + i * cw + 0.5)} {by + 1}v{bh}" for i in range(1, len(cells)))
                     + f'" stroke="{INK2}" stroke-opacity=".45"/>')
     for i, (label, value) in enumerate(cells):
-        cx = bx + i * cw + 18
-        doc.text(label, cx, by + 28, 13.5, "label", INK2, tracking=2.2)
-        doc.text(value, cx, by + 60, 21, "mono", WHITE)
+        cx = bx + i * cw + 15
+        doc.text(label, cx, by + 20, 12.5, "label", INK2, tracking=1.8)
+        doc.text(value, cx, by + 42, 17, "mono", WHITE)
 
     # Contacts: (label, bearing, range as a fraction of the radius, label side).
     # Public projects are named; private ones show as unlabelled contacts.
-    radar(doc, 1262, 280, 196, 8, [
-        ("TA REBORN", 45, 0.5, "right"),
-        ("OMF 2097", 140, 0.8, "left"),
-        ("J-MASTER", 245, 0.6, "right"),
-        (None, 15, 0.82, ""), (None, 80, 0.88, ""), (None, 105, 0.62, ""), (None, 170, 0.42, ""),
-        (None, 200, 0.78, ""), (None, 290, 0.3, ""), (None, 320, 0.78, ""),
-    ])
-    lx, ly = 1066, 80
-    doc.body.append(f'<circle cx="{lx + 5}" cy="{ly - 4.8}" r="4.5" fill="{WHITE}"/>'
-                    f'<circle cx="{lx + 5}" cy="{ly + 19.2}" r="4" fill="{NAVY}" stroke="{INK}" stroke-width="1.6"/>')
-    doc.text("PUBLIC", lx + 19, ly, 13.5, "label", INK2, tracking=2.4, opacity=0.8)
-    doc.text("PRIVATE", lx + 19, ly + 24, 13.5, "label", INK2, tracking=2.4, opacity=0.8)
-    doc.text("ACTIVE PROJECTS", 1066, 512, 13.5, "label", INK2, tracking=2.4, opacity=0.8)
-    doc.text(facts["date"], 1458, 512, 13.5, "label", INK2, "end", tracking=2.4, opacity=0.8)
+    rx, ry, R = 1336, 190, 134
+    radar(doc, rx, ry, R, 8, [
+        ("TA REBORN", 30, 0.4, "right"),
+        ("QUAKE 4", 110, 0.55, "left"),
+        ("OMF 2097", 150, 0.78, "left"),
+        ("J-MASTER", 235, 0.62, "right"),
+        (None, 15, 0.8, ""), (None, 100, 0.85, ""), (None, 190, 0.5, ""),
+        (None, 205, 0.85, ""), (None, 295, 0.45, ""), (None, 325, 0.78, ""),
+    ], label_size=16, bearing_size=13)
+    lx, ly = rx - R - 44, 56
+    doc.body.append(f'<circle cx="{lx + 5}" cy="{ly - 4.3}" r="4" fill="{WHITE}"/>'
+                    f'<circle cx="{lx + 5}" cy="{ly + 17.7}" r="3.6" fill="{NAVY}" stroke="{INK}" stroke-width="1.5"/>')
+    doc.text("PUBLIC", lx + 17, ly, 12.5, "label", INK2, tracking=2.2, opacity=0.8)
+    doc.text("PRIVATE", lx + 17, ly + 22, 12.5, "label", INK2, tracking=2.2, opacity=0.8)
+    doc.text("ACTIVE PROJECTS", lx, 349, 12.5, "label", INK2, tracking=2.2, opacity=0.8)
+    doc.text(facts["date"], rx + R + 44, 349, 12.5, "label", INK2, "end", tracking=2.2, opacity=0.8)
     return doc
 
 
@@ -594,7 +605,8 @@ def footer(sheet_no: int, total: int) -> Doc:
     doc = Doc(W, H, "Build what you need first, and do what brings you joy.",
               f"JMW Software, Jamware Records and @WoodruffJared. Sheet {sheet_no} of {total}, end of set.")
     sheet(doc, cols=8, scan=None, pool=(0.5, 1.0, 1.0))
-    stars(doc, 70, 21, (20, 20, W - 20, H - 20))
+    stars(doc, 70, 21, (20, 20, W - 20, H - 20),
+          avoid=((280, 40, 1320, 178), (36, 50, 172, 82), (1418, 50, 1566, 82)))
     doc.text("END OF SET", 800, 70, 15, "label", SKY, "middle", tracking=4)
     doc.text("Build what you need first, and do what brings you joy", 800, 124, 46, "display", WHITE, "middle",
              tracking=-0.4)
@@ -631,7 +643,7 @@ def button(eyebrow: str, value: str, icon: str) -> Doc:
 
 # ------------------------------------------------------------------ content
 
-FACTS = {"date": "2026-12-09"}
+FACTS = {"date": "2026-12-10"}
 TOTAL_SHEETS = 6
 
 # The private repositories, described by what each group is building towards, without
@@ -708,7 +720,15 @@ def main() -> None:
            ("EXTRAS", "Training lab · replays · tournaments"), ("MODDING", "OMF Studio mod tools")],
           "One Must Fall 2097 Remastered key art: a robot in a night city arena."
           ).save("plate-omf-2097.svg")
-    plate("j-master.jpg", "left", "FEATURED 03  ·  OPEN SOURCE", "J-Master",
+    plate("quake-4-reborn.jpg", "left", "FEATURED 03  ·  OPEN SOURCE", "Quake 4 Reborn",
+          "Your settings, locked in",
+          "A launcher for Quake 4 on GOG and Steam. It keeps your settings the way you set them "
+          "and fixes the 2005 bugs that shrink textures and reset your resolution.",
+          [("STACK", "C++ · Win32 · one small exe"), ("RUNS ON", "Windows XP to 11"),
+           ("TEXTURES", "AI remastering on your own GPU"), ("EXTRAS", "Max out · asset packs · mods")],
+          "Quake 4 Reborn key art: the logo, the line “Your settings, locked in” and the launcher window."
+          ).save("plate-quake-4-reborn.svg")
+    plate("j-master.jpg", "right", "FEATURED 04  ·  OPEN SOURCE", "J-Master",
           "Mastering for the AI music era",
           "Load a track from Suno, Udio or any DAW. J-Master diagnoses it, masters it to an exact "
           "loudness and shows every decision it makes.",
