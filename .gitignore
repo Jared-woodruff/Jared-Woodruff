@@ -1,0 +1,5 @@
+# Local preview output, not part of the profile
+preview.jpg
+tools/preview.html
+__pycache__/
+.claude/
