@@ -55,7 +55,7 @@ In my opinion, AI is the most remarkable invention of our era, and I’m constan
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn"><img src="assets/plate-quake-4-reborn.svg" width="100%" alt="Quake 4 Reborn: your settings, locked in. A launcher for Quake 4 on GOG and Steam that keeps your settings the way you set them and fixes the 2005 bugs that shrink textures and reset your resolution. C++ and Win32, one small exe for Windows XP to 11, with AI texture remastering on your own GPU, Max out, asset packs and mods."></a>
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn"><img src="assets/plate-quake-4-reborn.svg" width="100%" alt="Quake 4 Reborn: your settings, locked in. A launcher for Quake 4 on GOG and Steam that keeps your settings the way you set them and fixes the 2005 bugs that shrink textures and reset your resolution. C++ and Win32, one small exe for Windows XP to 11. Plays retail Quake 4 or openQ4, with the Play Hub, HD textures and mods."></a>
 </p>
 
 <p align="center">
