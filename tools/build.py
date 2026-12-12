@@ -725,8 +725,9 @@ def main() -> None:
           "A launcher for Quake 4 on GOG and Steam. It keeps your settings the way you set them "
           "and fixes the 2005 bugs that shrink textures and reset your resolution.",
           [("STACK", "C++ · Win32 · one small exe"), ("RUNS ON", "Windows XP to 11"),
-           ("TEXTURES", "AI remastering on your own GPU"), ("EXTRAS", "Max out · asset packs · mods")],
-          "Quake 4 Reborn key art: the logo, the line “Your settings, locked in” and the launcher window."
+           ("ENGINES", "Retail Quake 4 or openQ4"), ("EXTRAS", "Play Hub · HD textures · mods")],
+          "Quake 4 Reborn key art: the logo with “Windows launcher” and “Settings, mods, HD textures”, "
+          "beside an armoured marine watching an eclipse over a burning city."
           ).save("plate-quake-4-reborn.svg")
     plate("j-master.jpg", "right", "FEATURED 04  ·  OPEN SOURCE", "J-Master",
           "Mastering for the AI music era",
