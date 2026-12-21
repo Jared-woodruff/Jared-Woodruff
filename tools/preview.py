@@ -45,6 +45,8 @@ def convert(md: str) -> str:
         else:
             out.append(f"<p>{inline(' '.join(block.splitlines()))}</p>")
     page = re.sub(r'(src|srcset)="assets/', r'\1="../assets/', "\n".join(out))
+    # GitHub shrinks an image to its height attribute but never enlarges it.
+    page = re.sub(r'(<img[^>]*) height="(\d+)"', r'\1 style="height: auto; max-height: \2px"', page)
     parts = re.split(r"(<(?:a|picture)\b.*?</(?:a|picture)>)", page, flags=re.S)
     parts[::2] = [re.sub(r'<img[^>]*src="([^"]+)"[^>]*>', r'<a href="\1">\g<0></a>', part) for part in parts[::2]]
     return "".join(parts)
