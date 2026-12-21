@@ -2,7 +2,7 @@
 
 GitHub serves README images through <img>, where SVG files cannot load web
 fonts. The banner generator therefore draws every word as glyph outlines read
-from the fonts in tools/fonts (Barlow, SIL OFL 1.1) and Cascadia Mono. Only the
+from the fonts in tools/fonts (Barlow, SIL OFL 1.1). Only the
 standard library is used, so the generator runs on any Python 3.9+.
 """
 
@@ -22,6 +22,7 @@ def _fmt(v: float) -> str:
 
 class Font:
     def __init__(self, path: str):
+        self.path = path
         with open(path, "rb") as f:
             self.data = f.read()
         d = self.data
@@ -54,7 +55,7 @@ class Font:
         self.cmap = self._parse_cmap()
         self._contours: dict[int, list] = {}
         self._kern_cache: dict[tuple[int, int], int] = {}
-        self._pair_subtables = self._parse_gpos_kern()
+        self._pair_lookups = self._parse_gpos_kern()
 
     # -- binary helpers -------------------------------------------------
     def u16(self, o: int) -> int:
@@ -126,7 +127,10 @@ class Font:
 
     # -- metrics ---------------------------------------------------------
     def glyph(self, ch: str) -> int:
-        return self.cmap.get(ord(ch), 0)
+        g = self.cmap.get(ord(ch), 0)
+        if not g:
+            raise ValueError(f"{self.path} has no glyph for {ch!r} (U+{ord(ch):04X})")
+        return g
 
     def advance(self, g: int) -> int:
         return self.advances[g] if g < len(self.advances) else self.advances[-1]
@@ -252,7 +256,8 @@ class Font:
         return "".join(parts)
 
     # -- GPOS pair kerning ------------------------------------------------
-    def _parse_gpos_kern(self) -> list[int]:
+    def _parse_gpos_kern(self) -> list[list[int]]:
+        """Pair subtables of the kern feature, grouped by lookup."""
         if "GPOS" not in self.tables:
             return []
         base = self.tables["GPOS"]
@@ -265,8 +270,9 @@ class Font:
                 f = fl + self.u16(rec + 4)
                 for j in range(self.u16(f + 2)):
                     lookups.add(self.u16(f + 4 + 2 * j))
-        subtables = []
+        out = []
         for li in sorted(lookups):
+            subtables = []
             lo = ll + self.u16(ll + 2 + 2 * li)
             ltype = self.u16(lo)
             for s in range(self.u16(lo + 4)):
@@ -277,7 +283,8 @@ class Font:
                     st = st + self.u32(st + 4)
                 if t == 2:
                     subtables.append(st)
-        return subtables
+            out.append(subtables)
+        return out
 
     def _coverage(self, o: int, g: int):
         fmt = self.u16(o)
@@ -326,8 +333,13 @@ class Font:
         key = (g1, g2)
         if key in self._kern_cache:
             return self._kern_cache[key]
-        value = 0
-        for st in self._pair_subtables:
+        # The first matching subtable wins inside a lookup; separate lookups add up.
+        value = sum(self._lookup_kern(subtables, g1, g2) for subtables in self._pair_lookups)
+        self._kern_cache[key] = value
+        return value
+
+    def _lookup_kern(self, subtables: list[int], g1: int, g2: int) -> int:
+        for st in subtables:
             fmt = self.u16(st)
             ci = self._coverage(st + self.u16(st + 2), g1)
             if ci is None:
@@ -336,24 +348,16 @@ class Font:
             s1, s2 = self._vsize(vf1), self._vsize(vf2)
             if fmt == 1:
                 ps = st + self.u16(st + 10 + 2 * ci)
-                found = False
                 for k in range(self.u16(ps)):
                     rec = ps + 2 + k * (2 + s1 + s2)
                     if self.u16(rec) == g2:
-                        value = self._xadv(rec + 2, vf1)
-                        found = True
-                        break
-                if found:
-                    break
+                        return self._xadv(rec + 2, vf1)
             elif fmt == 2:
                 c1 = self._class(st + self.u16(st + 8), g1)
                 c2 = self._class(st + self.u16(st + 10), g2)
-                c2_count = self.u16(st + 14)
-                rec = st + 16 + (c1 * c2_count + c2) * (s1 + s2)
-                value = self._xadv(rec, vf1)
-                break
-        self._kern_cache[key] = value
-        return value
+                rec = st + 16 + (c1 * self.u16(st + 14) + c2) * (s1 + s2)
+                return self._xadv(rec, vf1)
+        return 0
 
     # -- layout ----------------------------------------------------------
     def layout(self, text: str, size: float, tracking: float = 0.0):
