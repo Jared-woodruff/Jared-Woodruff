@@ -40,11 +40,11 @@ In my opinion, AI is the most remarkable invention of our era, and I’m constan
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jared-woodruff/TA-Reborn/releases/latest"><img src="assets/btn-download.svg" width="126" alt="Download TA Reborn"></a>
-  <a href="https://ta-reborn.com"><img src="assets/btn-site.svg" width="112" alt="TA Reborn website"></a>
-  <a href="https://github.com/Jared-woodruff/TA-Reborn"><img src="assets/btn-source.svg" width="104" alt="TA Reborn source code"></a>
-  <a href="https://github.com/Jared-woodruff/TA-Reborn/releases/latest"><img src="https://img.shields.io/github/v/release/Jared-woodruff/TA-Reborn?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest TA Reborn release"></a>
-  <a href="https://github.com/Jared-woodruff/TA-Reborn"><img src="https://img.shields.io/github/stars/Jared-woodruff/TA-Reborn?style=flat-square&label=stars&labelColor=0B153B&color=1A3FC4" height="24" alt="TA Reborn stars"></a>
+  <a href="https://github.com/Jared-woodruff/TA-Reborn/releases/latest"><img align="absmiddle" src="assets/btn-download.svg" width="126" alt="Download TA Reborn"></a>
+  <a href="https://ta-reborn.com"><img align="absmiddle" src="assets/btn-site.svg" width="112" alt="TA Reborn website"></a>
+  <a href="https://github.com/Jared-woodruff/TA-Reborn"><img align="absmiddle" src="assets/btn-source.svg" width="104" alt="TA Reborn source code"></a>
+  <a href="https://github.com/Jared-woodruff/TA-Reborn/releases/latest"><img align="absmiddle" src="https://img.shields.io/github/v/release/Jared-woodruff/TA-Reborn?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest TA Reborn release"></a>
+  <a href="https://github.com/Jared-woodruff/TA-Reborn"><img align="absmiddle" src="https://img.shields.io/github/stars/Jared-woodruff/TA-Reborn?style=flat-square&label=stars&labelColor=0B153B&color=1A3FC4" height="24" alt="TA Reborn stars"></a>
 </p>
 
 <p align="center">
@@ -52,11 +52,11 @@ In my opinion, AI is the most remarkable invention of our era, and I’m constan
 </p>
 
 <p align="center">
-  <a href="https://jared-woodruff.github.io/OMF-2097-Remastered/"><img src="assets/btn-play.svg" width="160" alt="Play OMF 2097 Remastered in your browser"></a>
-  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered/releases/latest"><img src="assets/btn-download.svg" width="126" alt="Download OMF 2097 Remastered"></a>
-  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered"><img src="assets/btn-source.svg" width="104" alt="OMF 2097 Remastered source code"></a>
-  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered/releases/latest"><img src="https://img.shields.io/github/v/release/Jared-woodruff/OMF-2097-Remastered?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest OMF 2097 Remastered release"></a>
-  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered"><img src="https://img.shields.io/github/stars/Jared-woodruff/OMF-2097-Remastered?style=flat-square&label=stars&labelColor=0B153B&color=1A3FC4" height="24" alt="OMF 2097 Remastered stars"></a>
+  <a href="https://jared-woodruff.github.io/OMF-2097-Remastered/"><img align="absmiddle" src="assets/btn-play.svg" width="160" alt="Play OMF 2097 Remastered in your browser"></a>
+  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered/releases/latest"><img align="absmiddle" src="assets/btn-download.svg" width="126" alt="Download OMF 2097 Remastered"></a>
+  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered"><img align="absmiddle" src="assets/btn-source.svg" width="104" alt="OMF 2097 Remastered source code"></a>
+  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered/releases/latest"><img align="absmiddle" src="https://img.shields.io/github/v/release/Jared-woodruff/OMF-2097-Remastered?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest OMF 2097 Remastered release"></a>
+  <a href="https://github.com/Jared-woodruff/OMF-2097-Remastered"><img align="absmiddle" src="https://img.shields.io/github/stars/Jared-woodruff/OMF-2097-Remastered?style=flat-square&label=stars&labelColor=0B153B&color=1A3FC4" height="24" alt="OMF 2097 Remastered stars"></a>
 </p>
 
 <p align="center">
@@ -64,9 +64,9 @@ In my opinion, AI is the most remarkable invention of our era, and I’m constan
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn/releases/latest"><img src="assets/btn-download.svg" width="126" alt="Download Quake 4 Reborn"></a>
-  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn"><img src="assets/btn-source.svg" width="104" alt="Quake 4 Reborn source code"></a>
-  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn/releases/latest"><img src="https://img.shields.io/github/v/release/Jared-woodruff/Quake-4-Reborn?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest Quake 4 Reborn release"></a>
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn/releases/latest"><img align="absmiddle" src="assets/btn-download.svg" width="126" alt="Download Quake 4 Reborn"></a>
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn"><img align="absmiddle" src="assets/btn-source.svg" width="104" alt="Quake 4 Reborn source code"></a>
+  <a href="https://github.com/Jared-woodruff/Quake-4-Reborn/releases/latest"><img align="absmiddle" src="https://img.shields.io/github/v/release/Jared-woodruff/Quake-4-Reborn?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest Quake 4 Reborn release"></a>
 </p>
 
 <p align="center">
@@ -74,9 +74,9 @@ In my opinion, AI is the most remarkable invention of our era, and I’m constan
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jared-woodruff/J-Master/releases/latest"><img src="assets/btn-download.svg" width="126" alt="Download J-Master"></a>
-  <a href="https://github.com/Jared-woodruff/J-Master"><img src="assets/btn-source.svg" width="104" alt="J-Master source code"></a>
-  <a href="https://github.com/Jared-woodruff/J-Master/releases/latest"><img src="https://img.shields.io/github/v/release/Jared-woodruff/J-Master?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest J-Master release"></a>
+  <a href="https://github.com/Jared-woodruff/J-Master/releases/latest"><img align="absmiddle" src="assets/btn-download.svg" width="126" alt="Download J-Master"></a>
+  <a href="https://github.com/Jared-woodruff/J-Master"><img align="absmiddle" src="assets/btn-source.svg" width="104" alt="J-Master source code"></a>
+  <a href="https://github.com/Jared-woodruff/J-Master/releases/latest"><img align="absmiddle" src="https://img.shields.io/github/v/release/Jared-woodruff/J-Master?style=flat-square&label=release&labelColor=0B153B&color=1A3FC4" height="24" alt="Latest J-Master release"></a>
 </p>
 
 <h3><picture><source media="(max-width: 700px), (min-width: 768px) and (max-width: 1100px)" srcset="assets/section-workshop-tall.svg"><img src="assets/section-workshop.svg" width="100%" alt="On the drawing board: where the private work is heading"></picture></h3>

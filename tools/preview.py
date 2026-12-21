@@ -83,7 +83,7 @@ PAGE = """<!DOCTYPE html>
   .markdown-body h3 { margin: 24px 0 16px; font-size: 1.25em; line-height: 1.25; }
   .markdown-body sub { font-size: 75%; position: relative; bottom: -.25em; line-height: 0; }
   .markdown-body strong { font-weight: 600; }
-  .markdown-body img { max-width: 100%; box-sizing: content-box; border-style: none; vertical-align: middle; }
+  .markdown-body img { max-width: 100%; box-sizing: content-box; border-style: none; }
   .note { max-width: 1280px; margin: 0 auto; padding: 0 32px 48px; color: var(--muted); font-size: 12px; }
   @media (max-width: 1011px) { .layout { grid-template-columns: 256px minmax(0, 1fr); gap: 16px; padding: 24px; } }
   @media (max-width: 767px) { .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; } .side .avatar { width: 64px; } }
