@@ -6,7 +6,9 @@
     open http://localhost:8642/tools/preview.html
 
 The converter handles only what this README uses: raw HTML blocks, paragraphs,
-bullet lists, bold text and links. Press T, or use the button, to switch between
+bullet lists, bold text and links, and stops on any other Markdown. Like GitHub, it
+links an image to its raw file unless a link or <picture> is around it, and the page
+uses the column widths measured on a live profile. Press T, or use the button, to switch between
 GitHub's dark and light themes.
 """
 
@@ -38,9 +40,16 @@ def convert(md: str) -> str:
         elif all(line.startswith("- ") for line in block.splitlines()):
             items = "".join(f"<li>{inline(line[2:])}</li>" for line in block.splitlines())
             out.append(f"<ul>{items}</ul>")
+        elif re.search(r"^(#{1,6} |[*+] |\d+\. |> |```|\|)", block, flags=re.M) or "`" in block or "\n- " in block:
+            raise ValueError(f"preview.py cannot show this Markdown yet: {block[:60]!r}")
         else:
             out.append(f"<p>{inline(' '.join(block.splitlines()))}</p>")
-    return "\n".join(out).replace('src="assets/', 'src="../assets/')
+    page = re.sub(r'(src|srcset)="assets/', r'\1="../assets/', "\n".join(out))
+    # GitHub shrinks an image to its height attribute but never enlarges it.
+    page = re.sub(r'(<img[^>]*) height="(\d+)"', r'\1 style="height: auto; max-height: \2px"', page)
+    parts = re.split(r"(<(?:a|picture)\b.*?</(?:a|picture)>)", page, flags=re.S)
+    parts[::2] = [re.sub(r'<img[^>]*src="([^"]+)"[^>]*>', r'<a href="\1">\g<0></a>', part) for part in parts[::2]]
+    return "".join(parts)
 
 
 PAGE = """<!DOCTYPE html>
@@ -57,8 +66,8 @@ PAGE = """<!DOCTYPE html>
          font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
   header { height: 64px; border-bottom: 1px solid var(--border); background: var(--chip); display: flex; align-items: center; padding: 0 24px; gap: 12px; color: var(--muted); }
   header button { margin-left: auto; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 12px; font: inherit; cursor: pointer; }
-  .layout { max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: grid; grid-template-columns: 296px 1fr; gap: 24px; }
-  .side .avatar { width: 296px; height: 296px; border-radius: 50%; border: 1px solid var(--border); background: radial-gradient(circle at 30% 30%, #3FB6F6, #1A3FC4 60%, #0B153B); }
+  .layout { max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 24px; }
+  .side .avatar { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--border); background: radial-gradient(circle at 30% 30%, #3FB6F6, #1A3FC4 60%, #0B153B); }
   .side h1 { font-size: 24px; line-height: 1.25; margin: 16px 0 0; font-weight: 600; }
   .side .login { font-size: 20px; color: var(--muted); font-weight: 300; }
   .side p { margin: 16px 0; font-size: 16px; }
@@ -71,10 +80,13 @@ PAGE = """<!DOCTYPE html>
   .markdown-body li + li { margin-top: .25em; }
   .markdown-body a { color: var(--link); text-decoration: none; }
   .markdown-body a:hover { text-decoration: underline; }
+  .markdown-body h3 { margin: 24px 0 16px; font-size: 1.25em; line-height: 1.25; }
+  .markdown-body sub { font-size: 75%; position: relative; bottom: -.25em; line-height: 0; }
   .markdown-body strong { font-weight: 600; }
   .markdown-body img { max-width: 100%; box-sizing: content-box; border-style: none; vertical-align: middle; }
   .note { max-width: 1280px; margin: 0 auto; padding: 0 32px 48px; color: var(--muted); font-size: 12px; }
-  @media (max-width: 1011px) { .layout { grid-template-columns: 1fr; } .side .avatar { width: 160px; height: 160px; } }
+  @media (max-width: 1011px) { .layout { grid-template-columns: 256px minmax(0, 1fr); gap: 16px; padding: 24px; } }
+  @media (max-width: 767px) { .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; } .side .avatar { width: 64px; } }
 </style>
 </head>
 <body>
@@ -82,7 +94,7 @@ PAGE = """<!DOCTYPE html>
 <button id="theme" type="button">Switch to light theme</button></header>
 <div class="layout">
   <aside class="side"><div class="avatar"></div><h1>Jared Woodruff</h1><div class="login">Jared-woodruff</div>
-  <p>AI Engineer, Developer, Cloud Architect &amp; Sci-Fi Nerd...</p></aside>
+  <p>Wouldn’t it be cool if...</p></aside>
   <main><div class="card"><div class="bar">Jared-woodruff / README.md</div>
   <article class="markdown-body">
 %CONTENT%
@@ -104,7 +116,7 @@ PAGE = """<!DOCTYPE html>
 def main() -> None:
     content = convert((ROOT / "README.md").read_text(encoding="utf-8"))
     out = ROOT / "tools" / "preview.html"
-    out.write_text(PAGE.replace("%CONTENT%", content), encoding="utf-8")
+    out.write_text(PAGE.replace("%CONTENT%", content), encoding="utf-8", newline="\n")
     print(f"Wrote {out.relative_to(ROOT)}")
 
 
